@@ -289,14 +289,22 @@
       justify-content: start;
     }
 
-    .set-banner-img {
+    .set-banner-frame {
       width: 100%;
       aspect-ratio: 9 / 16;
-      object-fit: cover;
       border-radius: 12px;
-      display: block;
+      overflow: hidden;
       border: 1px solid rgba(255,255,255,0.08);
       background: #0b1411;
+    }
+
+    .set-banner-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transform: scale(1.2) translateY(-10%);
+      transform-origin: center;
     }
 
     .empty {
@@ -1491,7 +1499,11 @@
         const bannerSlots = Array.from({ length: 4 }).map((_, i) => bannerSources[i] || setFallbackImg);
         banner.innerHTML = `
           <div class="set-banner-grid">
-            ${bannerSlots.map((src) => `<img class="set-banner-img" src="${src}" alt="Set preview" />`).join('')}
+            ${bannerSlots.map((src) => `
+              <div class="set-banner-frame">
+                <img class="set-banner-img" src="${src}" alt="Set preview" />
+              </div>
+            `).join('')}
           </div>
         `;
         body.appendChild(banner);
