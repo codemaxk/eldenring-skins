@@ -1,0 +1,1571 @@
+﻿<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Elden Ring — список замен моделек</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap');
+
+    :root {
+      --bg-0: #0e1512;
+      --bg-1: #131f1a;
+      --bg-2: #1a2b24;
+      --card: #111d18;
+      --card-2: #16241e;
+      --accent: #d6a354;
+      --accent-2: #67c4a2;
+      --text: #f1eee7;
+      --muted: #a2b3a8;
+      --line: #24352e;
+      --shadow: rgba(6, 12, 10, 0.35);
+      --danger: #ff8d8d;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'DM Sans', system-ui, -apple-system, Segoe UI, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(1200px 600px at 10% -10%, #1c3a30 0%, transparent 55%),
+        radial-gradient(1000px 800px at 90% -20%, #2a2b1e 0%, transparent 55%),
+        linear-gradient(160deg, var(--bg-0), var(--bg-1) 45%, var(--bg-2));
+      min-height: 100vh;
+    }
+
+    .page {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 40px 20px 80px;
+    }
+
+    .hero {
+      background: linear-gradient(140deg, rgba(255,255,255,0.05), rgba(255,255,255,0));
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 28px 28px 20px;
+      box-shadow: 0 20px 50px var(--shadow);
+      backdrop-filter: blur(8px);
+    }
+
+    .title {
+      font-size: clamp(26px, 4vw, 40px);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      margin: 0 0 8px;
+    }
+
+    .subtitle {
+      margin: 0 0 18px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .pill {
+      background: var(--card-2);
+      border: 1px solid var(--line);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .search {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .search input {
+      flex: 1 1 320px;
+      background: #0d1713;
+      color: var(--text);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 15px;
+    }
+
+    section {
+      margin-top: 28px;
+    }
+
+    h2 {
+      margin: 18px 0 14px;
+      font-size: 22px;
+      letter-spacing: 0.02em;
+    }
+
+    .cards {
+      display: grid;
+      gap: 16px;
+      grid-template-columns: minmax(0, 1fr);
+      width: 100%;
+      justify-items: stretch;
+    }
+
+    details.card {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: linear-gradient(160deg, rgba(255,255,255,0.03), rgba(255,255,255,0));
+      box-shadow: 0 14px 30px var(--shadow);
+      animation: rise 0.6s ease both;
+      animation-delay: calc(var(--i, 0) * 40ms);
+      overflow: hidden;
+    }
+
+    details.card[open] {
+      border-color: rgba(214, 163, 84, 0.3);
+      box-shadow: 0 18px 45px rgba(10, 16, 14, 0.45);
+    }
+
+    summary.card-head {
+      list-style: none;
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      padding: 16px 44px 16px 16px;
+      cursor: pointer;
+    }
+
+    summary.card-head::-webkit-details-marker {
+      display: none;
+    }
+
+    summary.card-head::after {
+      content: '▸';
+      font-size: 16px;
+      color: var(--accent);
+      transition: transform 0.2s ease;
+      position: absolute;
+      right: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    details.card[open] summary.card-head::after {
+      transform: translateY(-50%) rotate(90deg);
+    }
+
+    .model {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text);
+      min-width: 0;
+    }
+
+    .chip {
+      background: rgba(214, 163, 84, 0.12);
+      border: 1px solid rgba(214, 163, 84, 0.4);
+      color: var(--accent);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 13px;
+      white-space: nowrap;
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    .card-body {
+      max-height: 0;
+      opacity: 0;
+      padding: 0 16px;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      overflow: hidden;
+      transition: max-height 0.35s ease, opacity 0.25s ease, padding 0.2s ease;
+    }
+
+    details.card[open] .card-body {
+      max-height: 2600px;
+      opacity: 1;
+      padding: 0 16px 16px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 120px minmax(180px, 1.2fr) minmax(120px, 1fr) 110px 76px;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .grid.header {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      border-bottom: 1px solid var(--line);
+      padding: 10px 0 8px;
+      margin-bottom: 6px;
+    }
+
+    .grid.header > div,
+    .grid.row > .cell {
+      text-align: center;
+    }
+
+    .grid.row > .cell.media {
+      display: flex;
+      justify-content: center;
+    }
+
+    .row {
+      padding: 8px 0;
+      border-bottom: 1px dashed rgba(255,255,255,0.05);
+    }
+
+    .row:last-child {
+      border-bottom: none;
+    }
+
+    .row[data-kind='extra'] .cell.name {
+      color: var(--danger);
+    }
+
+    .tag {
+      color: var(--accent-2);
+      font-size: 13px;
+    }
+
+    .wiki a {
+      color: var(--text);
+      text-decoration: none;
+      font-size: 13px;
+    }
+
+    .wiki a:hover {
+      text-decoration: underline;
+    }
+
+    .tag a {
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .tag a:hover {
+      text-decoration: underline;
+    }
+
+    .item-img {
+      width: 64px;
+      height: 64px;
+      border-radius: 12px;
+      background: #0b1411;
+      border: 1px solid rgba(255,255,255,0.08);
+      object-fit: cover;
+    }
+
+    .item-img.loading {
+      filter: grayscale(1);
+      opacity: 0.4;
+    }
+
+    .set-banner {
+      margin: 10px 0 14px;
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 16px;
+      background: rgba(10, 18, 15, 0.6);
+      padding: 10px;
+      width: 100%;
+    }
+
+    .set-banner-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      justify-content: start;
+    }
+
+    .set-banner-img {
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      object-fit: cover;
+      border-radius: 12px;
+      display: block;
+      border: 1px solid rgba(255,255,255,0.08);
+      background: #0b1411;
+    }
+
+    .empty {
+      padding: 20px;
+      border: 1px dashed var(--line);
+      border-radius: 16px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .footer {
+      margin-top: 30px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    @keyframes rise {
+      from { transform: translateY(12px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    @media (max-width: 980px) {
+      .grid {
+        grid-template-columns: 100px minmax(160px, 1fr) minmax(120px, 1fr) 100px 70px;
+      }
+    }
+
+    @media (max-width: 820px) {
+      .grid {
+        grid-template-columns: 90px 1fr 1fr;
+        grid-auto-rows: auto;
+      }
+
+      .grid.header {
+        display: none;
+      }
+
+      .row {
+        display: grid;
+        grid-template-columns: 90px 1fr;
+        gap: 6px 12px;
+        align-items: start;
+      }
+
+      .row .cell {
+        grid-column: span 2;
+      }
+
+      .row .cell.slot {
+        grid-column: span 2;
+        font-size: 12px;
+        color: var(--muted);
+      }
+
+      .row .cell.media {
+        grid-column: span 2;
+        display: flex;
+        gap: 10px;
+        align-items: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <h1 class="title">Elden Ring — список замен моделек</h1>
+      <p class="subtitle">Начальный экран — список всех папок‑моделей. Нажми на модель, чтобы увидеть заменённые элементы. Для неброневых элементов (прически, оружие) можно задать названия в блоке <code>extraNameOverrides</code> внутри файла.</p>
+      <div class="meta">
+        <div class="pill">Моделей: <span id="count-models"></span></div>
+        <div class="pill">Элементов: <span id="count-items"></span></div>
+        <div class="pill">Брони: <span id="count-armor"></span></div>
+        <div class="pill">Неброневых: <span id="count-extra"></span></div>
+        <div class="pill">Сгенерировано: 2026-03-01 15:26</div>
+      </div>
+      <div class="search">
+        <input id="search" type="search" placeholder="Поиск по модели, предмету, типу или ID" />
+      </div>
+    </header>
+
+    <section>
+      <h2>Список заменённых моделек</h2>
+      <div id="cards" class="cards"></div>
+    </section>
+
+    <div class="footer">Изображения берутся из Elden Ring Wiki (Fandom) через API. Если картинки не отображаются при открытии файла как <code>file://</code>, попробуй открыть его через локальный сервер (например, <code>python -m http.server</code> или любой простой static server).</div>
+  </div>
+
+  <script>
+    const data = [
+    {
+        "model":  "10H 2B Reborn Warden",
+        "items":  [
+                      {
+                          "id":  "hd_m_1690",
+                          "name":  "Night\u0027s Cavalry Helm",
+                          "set":  "Night\u0027s Cavalry",
+                          "slot":  "Голова",
+                          "wikiTitle":  "Night\u0027s Cavalry Helm"
+                      },
+                      {
+                          "id":  "hd_m_1691",
+                          "name":  "Night\u0027s Cavalry Helm (Altered)",
+                          "set":  "Night\u0027s Cavalry",
+                          "slot":  "Голова",
+                          "wikiTitle":  "Night\u0027s Cavalry Helm (Altered)"
+                      },
+                      {
+                          "id":  "bd_m_1690",
+                          "name":  "Night\u0027s Cavalry Armor",
+                          "set":  "Night\u0027s Cavalry",
+                          "slot":  "Туловище",
+                          "wikiTitle":  "Night\u0027s Cavalry Armor"
+                      },
+                      {
+                          "id":  "bd_m_1691",
+                          "name":  "Night\u0027s Cavalry Armor (Altered)",
+                          "set":  "Night\u0027s Cavalry",
+                          "slot":  "Туловище",
+                          "wikiTitle":  "Night\u0027s Cavalry Armor (Altered)"
+                      },
+                      {
+                          "id":  "am_m_1690",
+                          "name":  "Night\u0027s Cavalry Gauntlets",
+                          "set":  "Night\u0027s Cavalry",
+                          "slot":  "Руки",
+                          "wikiTitle":  "Night\u0027s Cavalry Gauntlets"
+                      },
+                      {
+                          "id":  "lg_m_1690",
+                          "name":  "Night\u0027s Cavalry Greaves",
+                          "set":  "Night\u0027s Cavalry",
+                          "slot":  "Ноги",
+                          "wikiTitle":  "Night\u0027s Cavalry Greaves"
+                      }
+                  ],
+        "extras":  [
+                       "fc_f_0000",
+                       "fc_m_0000"
+                   ]
+    },
+    {
+        "model":  "2b Cammy",
+        "items":  [
+                      {
+                          "id":  "hd_m_1570",
+                          "name":  "Knight Helm",
+                          "set":  "Knight",
+                          "slot":  "Голова",
+                          "wikiTitle":  "Knight Helm"
+                      },
+                      {
+                          "id":  "bd_m_2330",
+                          "name":  "Cuckoo Surcoat",
+                          "set":  "Raya Lucarian Soldier",
+                          "slot":  "Туловище",
+                          "wikiTitle":  "Cuckoo Surcoat"
+                      },
+                      {
+                          "id":  "bd_m_2340",
+                          "name":  "Erdtree Surcoat",
+                          "set":  "Leyndell Soldier",
+                          "slot":  "Туловище",
+                          "wikiTitle":  "Erdtree Surcoat"
+                      },
+                      {
+                          "id":  "bd_m_2350",
+                          "name":  "Redmane Surcoat",
+                          "set":  "Radahn Soldier",
+                          "slot":  "Туловище",
+                          "wikiTitle":  "Redmane Surcoat"
+                      },
+                      {
+                          "id":  "bd_m_2320",
+                          "name":  "Tree-and-Beast Surcoat",
+                          "set":  "Godrick Soldier",
+                          "slot":  "Туловище",
+                          "wikiTitle":  "Tree-and-Beast Surcoat"
+                      },
+                      {
+                          "id":  "am_m_2320",
+                          "name":  "Godrick Soldier Gauntlets",
+                          "set":  "Godrick Soldier",
+                          "slot":  "Руки",
+                          "wikiTitle":  "Godrick Soldier Gauntlets"
+                      },
+                      {
+                          "id":  "am_m_2340",
+                          "name":  "Leyndell Soldier Gauntlets",
+                          "set":  "Leyndell Soldier",
+                          "slot":  "Руки",
+                          "wikiTitle":  "Leyndell Soldier Gauntlets"
+                      },
+                      {
+                          "id":  "am_m_2330",
+                          "name":  "Raya Lucarian Gauntlets",
+                          "set":  "Raya Lucarian Soldier",
+                          "slot":  "Руки",
+                          "wikiTitle":  "Raya Lucarian Gauntlets"
+                      },
+                      {
+                          "id":  "lg_m_2320",
+                          "name":  "Godrick Soldier Greaves",
+                          "set":  "Godrick Soldier",
+                          "slot":  "Ноги",
+                          "wikiTitle":  "Godrick Soldier Greaves"
+                      },
+                      {
+                          "id":  "lg_m_2340",
+                          "name":  "Leyndell Soldier Greaves",
+                          "set":  "Leyndell Soldier",
+                          "slot":  "Ноги",
+                          "wikiTitle":  "Leyndell Soldier Greaves"
+                      },
+                      {
+                          "id":  "lg_m_2330",
+                          "name":  "Raya Lucarian Greaves",
+                          "set":  "Raya Lucarian Soldier",
+                          "slot":  "Ноги",
+                          "wikiTitle":  "Raya Lucarian Greaves"
+                      }
+                  ],
+        "extras":  "hr_a_0006"
+    },
+    {
+        "model":  "2B Reincarnation",
+        "items":  [
+                      {
+                          "id":  "hd_m_1691",
+                          "name":  "Night\u0027s Cavalry Helm (Altered)",
+                          "set":  "Night\u0027s Cavalry",
+                          "slot":  "Голова",
+                          "wikiTitle":  "Night\u0027s Cavalry Helm (Altered)"
+                      },
+                      {
+                          "id":  "bd_m_1300",
+                          "name":  "War Surgeon Gown",
+                          "set":  "War Surgeon",
+                          "slot":  "Туловище",
+                          "wikiTitle":  "War Surgeon Gown"
+                      },
+                      {
+                          "id":  "bd_m_1301",
+                          "name":  "War Surgeon Gown (Altered)",
+                          "set":  "War Surgeon",
+                          "slot":  "Туловище",
+                          "wikiTitle":  "War Surgeon Gown (Altered)"
+                      },
+                      {
+                          "id":  "am_m_1300",
+                          "name":  "War Surgeon Gloves",
+                          "set":  "War Surgeon",
+                          "slot":  "Руки",
+                          "wikiTitle":  "War Surgeon Gloves"
+                      },
+                      {
+                          "id":  "lg_m_1300",
+                          "name":  "War Surgeon Trousers",
+                          "set":  "War Surgeon",
+                          "slot":  "Ноги",
+                          "wikiTitle":  "War Surgeon Trousers"
+                      }
+                  ],
+        "extras":  [
+                       "fc_f_0000",
+                       "fc_m_0000"
+                   ]
+    },
+    {
+        "model":  "Blood Countess",
+        "items":  [
+                      {
+                          "id":  "hd_m_2830",
+                          "name":  "Rakshasa Helm",
+                          "set":  "Rakshasa",
+                          "slot":  "Голова",
+                          "wikiTitle":  "Rakshasa Helm"
+                      },
+                      {
+                          "id":  "bd_m_2220",
+                          "name":  "Juvenile Scholar Robe",
+                          "set":  "Juvenile Scholar",
+                          "slot":  "Туловище",
+                          "wikiTitle":  "Juvenile Scholar Robe"
+                      },
+                      {
+                          "id":  "bd_m_2830",
+                          "name":  "Rakshasa Armor",
+                          "set":  "Rakshasa",
+                          "slot":  "Туловище",
+                          "wikiTitle":  "Rakshasa Armor"
+                      },
+                      {
+                          "id":  "am_m_2830",
+                          "name":  "Rakshasa Gauntlets",
+                          "set":  "Rakshasa",
+                          "slot":  "Руки",
+                          "wikiTitle":  "Rakshasa Gauntlets"
+                      },
+                      {
+                          "id":  "lg_m_2830",
+                          "name":  "Rakshasa Greaves",
+                          "set":  "Rakshasa",
+                          "slot":  "Ноги",
+                          "wikiTitle":  "Rakshasa Greaves"
+                      }
+                  ],
+        "extras":  [
+                       "wp_a_0884",
+                       "wp_a_2225"
+                   ]
+    },
+    {
+        "model":  "Weapons",
+        "items":  {
+
+                  },
+        "extras":  [
+                       "wp_a_0819",
+                       "wp_a_0869",
+                       "wp_a_2026",
+                       "wp_a_2217",
+                       "wp_a_2227"
+                   ]
+    },
+    {
+        "model":  "Crystal Rose",
+        "items":  [
+                      {
+                          "id":  "hd_m_1850",
+                          "name":  "Bloodhound Knight Helm",
+                          "set":  "Bloodhound Knight",
+                          "slot":  "Голова",
+                          "wikiTitle":  "Bloodhound Knight Helm"
+                      },
+                      {
+                          "id":  "bd_m_1850",
+                          "name":  "Bloodhound Knight Armor",
+                          "set":  "Bloodhound Knight",
+                          "slot":  "Туловище",
+                          "wikiTitle":  "Bloodhound Knight Armor"
+                      },
+                      {
+                          "id":  "am_m_1850",
+                          "name":  "Bloodhound Knight Gauntlets",
+                          "set":  "Bloodhound Knight",
+                          "slot":  "Руки",
+                          "wikiTitle":  "Bloodhound Knight Gauntlets"
+                      },
+                      {
+                          "id":  "lg_m_1850",
+                          "name":  "Bloodhound Knight Greaves",
+                          "set":  "Bloodhound Knight",
+                          "slot":  "Ноги",
+                          "wikiTitle":  "Bloodhound Knight Greaves"
+                      }
+                  ],
+        "extras":  {
+
+                   }
+    },
+    {
+        "model":  "Dark Elf Blader Armor",
+        "items":  [
+                      {
+                          "id":  "hd_m_1310",
+                          "name":  "Royal Remains Helm",
+                          "set":  "Royal Remains",
+                          "slot":  "Голова",
+                          "wikiTitle":  "Royal Remains Helm"
+                      },
+                      {
+                          "id":  "bd_m_1310",
+                          "name":  "Royal Remains Armor",
+                          "set":  "Royal Remains",
+                          "slot":  "Туловище",
+                          "wikiTitle":  "Royal Remains Armor"
+                      },
+                      {
+                          "id":  "am_m_1310",
+                          "name":  "Royal Remains Gauntlets",
+                          "set":  "Royal Remains",
+                          "slot":  "Руки",
+                          "wikiTitle":  "Royal Remains Gauntlets"
+                      },
+                      {
+                          "id":  "lg_m_1310",
+                          "name":  "Royal Remains Greaves",
+                          "set":  "Royal Remains",
+                          "slot":  "Ноги",
+                          "wikiTitle":  "Royal Remains Greaves"
+                      }
+                  ],
+        "extras":  {
+
+                   }
+    },
+    {
+        "model":  "Delia",
+        "items":  [
+                      {
+                          "id":  "hd_m_2400",
+                          "name":  "Cuckoo Knight Helm",
+                          "set":  "Cuckoo Knight",
+                          "slot":  "Голова",
+                          "wikiTitle":  "Cuckoo Knight Helm"
+                      },
+                      {
+                          "id":  "bd_m_2400",
+                          "name":  "Cuckoo Knight Armor",
+                          "set":  "Cuckoo Knight",
+                          "slot":  "Туловище",
+                          "wikiTitle":  "Cuckoo Knight Armor"
+                      },
+                      {
+                          "id":  "am_m_2400",
+                          "name":  "Cuckoo Knight Gauntlets",
+                          "set":  "Cuckoo Knight",
+                          "slot":  "Руки",
+                          "wikiTitle":  "Cuckoo Knight Gauntlets"
+                      },
+                      {
+                          "id":  "lg_m_2400",
+                          "name":  "Cuckoo Knight Greaves",
+                          "set":  "Cuckoo Knight",
+                          "slot":  "Ноги",
+                          "wikiTitle":  "Cuckoo Knight Greaves"
+                      }
+                  ],
+        "extras":  {
+
+                   }
+    },
+    {
+        "model":  "Dia Elias",
+        "items":  [
+                      {
+                          "id":  "hd_m_2110",
+                          "name":  "Crucible Axe Helm",
+                          "set":  "Crucible Axe",
+                          "slot":  "Голова",
+                          "wikiTitle":  "Crucible Axe Helm"
+                      },
+                      {
+                          "id":  "hd_m_1720",
+                          "name":  "Malformed Dragon Helm",
+                          "set":  "Malformed Dragon",
+                          "slot":  "Голова",
+                          "wikiTitle":  "Malformed Dragon Helm"
+                      },
+                      {
+                          "id":  "bd_m_2110",
+                          "name":  "Crucible Axe Armor",
+                          "set":  "Crucible Axe",
+                          "slot":  "Туловище",
+                          "wikiTitle":  "Crucible Axe Armor"
+                      },
+                      {
+                          "id":  "bd_m_1720",
+                          "name":  "Malformed Dragon Armor",
+                          "set":  "Malformed Dragon",
+                          "slot":  "Туловище",
+                          "wikiTitle":  "Malformed Dragon Armor"
+                      },
+                      {
+                          "id":  "am_m_2110",
+                          "name":  "Crucible Gauntlets",
+                          "set":  "Crucible Axe",
+                          "slot":  "Руки",
+                          "wikiTitle":  "Crucible Gauntlets"
+                      },
+                      {
+                          "id":  "am_m_1720",
+                          "name":  "Malformed Dragon Gauntlets",
+                          "set":  "Malformed Dragon",
+                          "slot":  "Руки",
+                          "wikiTitle":  "Malformed Dragon Gauntlets"
+                      },
+                      {
+                          "id":  "lg_m_2110",
+                          "name":  "Crucible Greaves",
+                          "set":  "Crucible Axe",
+                          "slot":  "Ноги",
+                          "wikiTitle":  "Crucible Greaves"
+                      },
+                      {
+                          "id":  "lg_m_3000",
+                          "name":  "Gaius\u0027s Greaves",
+                          "set":  "Gaius\u0027s",
+                          "slot":  "Ноги",
+                          "wikiTitle":  "Gaius\u0027s Greaves"
+                      },
+                      {
+                          "id":  "lg_m_1720",
+                          "name":  "Malformed Dragon Greaves",
+                          "set":  "Malformed Dragon",
+                          "slot":  "Ноги",
+                          "wikiTitle":  "Malformed Dragon Greaves"
+                      }
+                  ],
+        "extras":  {
+
+                   }
+    },
+    {
+        "model":  "Eclipse Knight",
+        "items":  [
+                      {
+                          "id":  "hd_m_1740",
+                          "name":  "Royal Knight Helm",
+                          "set":  "Royal Knight",
+                          "slot":  "Голова",
+                          "wikiTitle":  "Royal Knight Helm"
+                      },
+                      {
+                          "id":  "bd_m_1740",
+                          "name":  "Royal Knight Armor",
+                          "set":  "Royal Knight",
+                          "slot":  "Туловище",
+                          "wikiTitle":  "Royal Knight Armor"
+                      },
+                      {
+                          "id":  "bd_m_1741",
+                          "name":  "Royal Knight Armor (Altered)",
+                          "set":  "Royal Knight",
+                          "slot":  "Туловище",
+                          "wikiTitle":  "Royal Knight Armor (Altered)"
+                      },
+                      {
+                          "id":  "am_m_1740",
+                          "name":  "Royal Knight Gauntlets",
+                          "set":  "Royal Knight",
+                          "slot":  "Руки",
+                          "wikiTitle":  "Royal Knight Gauntlets"
+                      },
+                      {
+                          "id":  "lg_m_1740",
+                          "name":  "Royal Knight Greaves",
+                          "set":  "Royal Knight",
+                          "slot":  "Ноги",
+                          "wikiTitle":  "Royal Knight Greaves"
+                      }
+                  ],
+        "extras":  {
+
+                   }
+    },
+    {
+        "model":  "Karlstein",
+        "items":  [
+                      {
+                          "id":  "hd_m_1810",
+                          "name":  "Cleanrot Helm",
+                          "set":  "Cleanrot",
+                          "slot":  "Голова",
+                          "wikiTitle":  "Cleanrot Helm"
+                      },
+                      {
+                          "id":  "hd_m_1811",
+                          "name":  "Cleanrot Helm (Altered)",
+                          "set":  "Cleanrot",
+                          "slot":  "Голова",
+                          "wikiTitle":  "Cleanrot Helm (Altered)"
+                      },
+                      {
+                          "id":  "bd_m_1810",
+                          "name":  "Cleanrot Armor",
+                          "set":  "Cleanrot",
+                          "slot":  "Туловище",
+                          "wikiTitle":  "Cleanrot Armor"
+                      },
+                      {
+                          "id":  "bd_m_1811",
+                          "name":  "Cleanrot Armor (Altered)",
+                          "set":  "Cleanrot",
+                          "slot":  "Туловище",
+                          "wikiTitle":  "Cleanrot Armor (Altered)"
+                      },
+                      {
+                          "id":  "am_m_1810",
+                          "name":  "Cleanrot Gauntlets",
+                          "set":  "Cleanrot",
+                          "slot":  "Руки",
+                          "wikiTitle":  "Cleanrot Gauntlets"
+                      },
+                      {
+                          "id":  "lg_m_1810",
+                          "name":  "Cleanrot Greaves",
+                          "set":  "Cleanrot",
+                          "slot":  "Ноги",
+                          "wikiTitle":  "Cleanrot Greaves"
+                      }
+                  ],
+        "extras":  {
+
+                   }
+    },
+    {
+        "model":  "Primrose Egypt",
+        "items":  [
+                      {
+                          "id":  "hd_m_1600",
+                          "name":  "Black Wolf Mask",
+                          "set":  "Blaidd\u0027s",
+                          "slot":  "Голова",
+                          "wikiTitle":  "Black Wolf Mask"
+                      },
+                      {
+                          "id":  "bd_m_1600",
+                          "name":  "Blaidd\u0027s Armor",
+                          "set":  "Blaidd\u0027s",
+                          "slot":  "Туловище",
+                          "wikiTitle":  "Blaidd\u0027s Armor"
+                      },
+                      {
+                          "id":  "bd_m_1601",
+                          "name":  "Blaidd\u0027s Armor (Altered)",
+                          "set":  "Blaidd\u0027s",
+                          "slot":  "Туловище",
+                          "wikiTitle":  "Blaidd\u0027s Armor (Altered)"
+                      },
+                      {
+                          "id":  "am_m_1600",
+                          "name":  "Blaidd\u0027s Gauntlets",
+                          "set":  "Blaidd\u0027s",
+                          "slot":  "Руки",
+                          "wikiTitle":  "Blaidd\u0027s Gauntlets"
+                      },
+                      {
+                          "id":  "lg_m_1600",
+                          "name":  "Blaidd\u0027s Greaves",
+                          "set":  "Blaidd\u0027s",
+                          "slot":  "Ноги",
+                          "wikiTitle":  "Blaidd\u0027s Greaves"
+                      }
+                  ],
+        "extras":  {
+
+                   }
+    },
+    {
+        "model":  "Queen Marika Bunny",
+        "items":  [
+                      {
+                          "id":  "hd_m_1670",
+                          "name":  "Briar Helm",
+                          "set":  "Briar",
+                          "slot":  "Голова",
+                          "wikiTitle":  "Briar Helm"
+                      },
+                      {
+                          "id":  "bd_m_1670",
+                          "name":  "Briar Armor",
+                          "set":  "Briar",
+                          "slot":  "Туловище",
+                          "wikiTitle":  "Briar Armor"
+                      },
+                      {
+                          "id":  "bd_m_1671",
+                          "name":  "Briar Armor (Altered)",
+                          "set":  "Briar",
+                          "slot":  "Туловище",
+                          "wikiTitle":  "Briar Armor (Altered)"
+                      },
+                      {
+                          "id":  "am_m_1670",
+                          "name":  "Briar Gauntlets",
+                          "set":  "Briar",
+                          "slot":  "Руки",
+                          "wikiTitle":  "Briar Gauntlets"
+                      },
+                      {
+                          "id":  "lg_m_1670",
+                          "name":  "Briar Greaves",
+                          "set":  "Briar",
+                          "slot":  "Ноги",
+                          "wikiTitle":  "Briar Greaves"
+                      }
+                  ],
+        "extras":  "fc_f_0000"
+    },
+    {
+        "model":  "Queen Marika Plain Garb",
+        "items":  [
+                      {
+                          "id":  "hd_m_1485",
+                          "name":  "Marais Mask",
+                          "set":  "Marais",
+                          "slot":  "Голова",
+                          "wikiTitle":  "Marais Mask"
+                      },
+                      {
+                          "id":  "bd_f_1860",
+                          "name":  "Aristocrat Garb (Female)",
+                          "set":  "Aristocrat",
+                          "slot":  "Туловище",
+                          "wikiTitle":  "Aristocrat Garb (Female)"
+                      },
+                      {
+                          "id":  "am_m_1560",
+                          "name":  "Leather Gloves",
+                          "set":  "Leather",
+                          "slot":  "Руки",
+                          "wikiTitle":  "Leather Gloves"
+                      },
+                      {
+                          "id":  "lg_m_1160",
+                          "name":  "Alberich\u0027s Trousers",
+                          "set":  "Alberich\u0027s",
+                          "slot":  "Ноги",
+                          "wikiTitle":  "Alberich\u0027s Trousers"
+                      },
+                      {
+                          "id":  "lg_m_1860",
+                          "name":  "Aristocrat Boots",
+                          "set":  "Aristocrat",
+                          "slot":  "Ноги",
+                          "wikiTitle":  "Aristocrat Boots"
+                      }
+                  ],
+        "extras":  {
+
+                   }
+    },
+    {
+        "model":  "Queen Marika the Eternal",
+        "items":  [
+                      {
+                          "id":  "HD_M_1401",
+                          "name":  "Confessor Hood (Altered)",
+                          "set":  "Confessor",
+                          "slot":  "Голова",
+                          "wikiTitle":  "Confessor Hood (Altered)"
+                      },
+                      {
+                          "id":  "BD_M_1400",
+                          "name":  "Confessor Armor",
+                          "set":  "Confessor",
+                          "slot":  "Туловище",
+                          "wikiTitle":  "Confessor Armor"
+                      },
+                      {
+                          "id":  "BD_M_1401",
+                          "name":  "Confessor Armor (Altered)",
+                          "set":  "Confessor",
+                          "slot":  "Туловище",
+                          "wikiTitle":  "Confessor Armor (Altered)"
+                      },
+                      {
+                          "id":  "AM_M_1485",
+                          "name":  "Bloodsoaked Manchettes",
+                          "set":  "Bloodsoaked",
+                          "slot":  "Руки",
+                          "wikiTitle":  "Bloodsoaked Manchettes"
+                      },
+                      {
+                          "id":  "LG_M_1400",
+                          "name":  "Confessor Boots",
+                          "set":  "Confessor",
+                          "slot":  "Ноги",
+                          "wikiTitle":  "Confessor Boots"
+                      }
+                  ],
+        "extras":  "fc_f_0000"
+    },
+    {
+        "model":  "Sally Whitemane",
+        "items":  [
+                      {
+                          "id":  "hd_m_2540",
+                          "name":  "Witch\u0027s Glintstone Crown",
+                          "set":  "Witch\u0027s Glintstone Crown",
+                          "slot":  "Голова",
+                          "wikiTitle":  "Witch\u0027s Glintstone Crown"
+                      },
+                      {
+                          "id":  "bd_f_1250",
+                          "name":  "Astrologer Robe (Female)",
+                          "set":  "Astrologer",
+                          "slot":  "Туловище",
+                          "wikiTitle":  "Astrologer Robe (Female)"
+                      },
+                      {
+                          "id":  "am_m_1250",
+                          "name":  "Astrologer Gloves",
+                          "set":  "Astrologer",
+                          "slot":  "Руки",
+                          "wikiTitle":  "Astrologer Gloves"
+                      },
+                      {
+                          "id":  "lg_m_1250",
+                          "name":  "Astrologer Trousers",
+                          "set":  "Astrologer",
+                          "slot":  "Ноги",
+                          "wikiTitle":  "Astrologer Trousers"
+                      }
+                  ],
+        "extras":  "wp_a_1303"
+    },
+    {
+        "model":  "Tifa Gantz",
+        "items":  [
+                      {
+                          "id":  "hd_m_1500",
+                          "name":  "Carian Knight Helm",
+                          "set":  "Carian Knight",
+                          "slot":  "Голова",
+                          "wikiTitle":  "Carian Knight Helm"
+                      },
+                      {
+                          "id":  "bd_m_1500",
+                          "name":  "Carian Knight Armor",
+                          "set":  "Carian Knight",
+                          "slot":  "Туловище",
+                          "wikiTitle":  "Carian Knight Armor"
+                      },
+                      {
+                          "id":  "am_m_1500",
+                          "name":  "Carian Knight Gauntlets",
+                          "set":  "Carian Knight",
+                          "slot":  "Руки",
+                          "wikiTitle":  "Carian Knight Gauntlets"
+                      },
+                      {
+                          "id":  "lg_m_1500",
+                          "name":  "Carian Knight Greaves",
+                          "set":  "Carian Knight",
+                          "slot":  "Ноги",
+                          "wikiTitle":  "Carian Knight Greaves"
+                      }
+                  ],
+        "extras":  [
+                       "fc_f_0000",
+                       "fc_m_0000"
+                   ]
+    },
+    {
+        "model":  "Vykas",
+        "items":  [
+                      {
+                          "id":  "hd_m_1210",
+                          "name":  "All-Knowing Helm",
+                          "set":  "All-Knowing",
+                          "slot":  "Голова",
+                          "wikiTitle":  "All-Knowing Helm"
+                      },
+                      {
+                          "id":  "bd_m_1210",
+                          "name":  "All-Knowing Armor",
+                          "set":  "All-Knowing",
+                          "slot":  "Туловище",
+                          "wikiTitle":  "All-Knowing Armor"
+                      },
+                      {
+                          "id":  "bd_m_1211",
+                          "name":  "All-Knowing Armor (Altered)",
+                          "set":  "All-Knowing",
+                          "slot":  "Туловище",
+                          "wikiTitle":  "All-Knowing Armor (Altered)"
+                      },
+                      {
+                          "id":  "am_m_1210",
+                          "name":  "All-Knowing Gauntlets",
+                          "set":  "All-Knowing",
+                          "slot":  "Руки",
+                          "wikiTitle":  "All-Knowing Gauntlets"
+                      },
+                      {
+                          "id":  "lg_m_1210",
+                          "name":  "All-Knowing Greaves",
+                          "set":  "All-Knowing",
+                          "slot":  "Ноги",
+                          "wikiTitle":  "All-Knowing Greaves"
+                      }
+                  ],
+        "extras":  {
+
+                   }
+    }
+];
+
+    const wikiBaseItem = 'https://eldenring.fandom.com/wiki/';
+    const wikiBaseSet = 'https://eldenring.fandom.com/ru/wiki/';
+    const apiBaseItem = 'https://eldenring.fandom.com/api.php?action=query&prop=pageimages&format=json&origin=*&piprop=original|thumbnail&pithumbsize=256';
+    const apiBaseSet = 'https://eldenring.fandom.com/ru/api.php?action=query&prop=pageimages&format=json&origin=*&piprop=original|thumbnail&pithumbsize=256';
+    const setFallbackImg = 'img/vykas-1.jpg';
+
+    const modelBannerMap = {
+      '10H 2B Reborn Warden': [
+        'img/2b-reborn-1.jpg',
+        'img/2b-reborn-2.jpg',
+        'img/2b-reborn-3.jpg',
+        'img/2b-reborn-4.jpg'
+      ],
+      '2b Cammy': [
+        'img/2b-cammy-1.jpg',
+        'img/2b-cammy-2.jpg',
+        'img/2b-cammy-3.jpg',
+        'img/2b-cammy-4.jpg'
+      ],
+      '2B Reincarnation': [
+        'img/2b-reincarnation-1.jpg',
+        'img/2b-reincarnation-2.jpg',
+        'img/2b-reincarnation-3.jpg',
+        'img/2b-reincarnation-4.jpg'
+      ],
+      'Blood Countess': [
+        'img/blood-countess-1.jpg',
+        'img/blood-countess-2.jpg',
+        'img/blood-countess-3.jpg',
+        'img/blood-countess-4.jpg'
+      ],
+      'Crystal Rose': [
+        'img/crystal-rose-1.jpg',
+        'img/crystal-rose-2.jpg',
+        'img/crystal-rose-3.jpg',
+        'img/crystal-rose-4.jpg'
+      ],
+      'Dark Elf Blader Armor': [
+        'img/dark-elf-1.jpg',
+        'img/dark-elf-2.jpg',
+        'img/dark-elf-3.jpg',
+        'img/dark-elf-4.jpg'
+      ],
+      'Delia': [
+        'img/delia-1.jpg',
+        'img/delia-2.jpg',
+        'img/delia-3.jpg',
+        'img/delia-4.jpg'
+      ],
+      'Dia Elias': [
+        'img/dia-elias-1.jpg',
+        'img/dia-elias-2.jpg',
+        'img/dia-elias-3.jpg',
+        'img/dia-elias-4.jpg'
+      ],
+      'Eclipse Knight': [
+        'img/eclipse-knight-1.jpg',
+        'img/eclipse-knight-2.jpg',
+        'img/eclipse-knight-3.jpg',
+        'img/eclipse-knight-4.jpg'
+      ],
+      'Karlstein': [
+        'img/karlstein-1.jpg',
+        'img/karlstein-2.jpg',
+        'img/karlstein-3.jpg',
+        'img/karlstein-4.jpg'
+      ],
+      'Primrose Egypt': [
+        'img/primrose-egypt-1.jpg',
+        'img/primrose-egypt-2.jpg',
+        'img/primrose-egypt-3.jpg',
+        'img/primrose-egypt-4.jpg'
+      ],
+      'Queen Marika Bunny': [
+        'img/queen-bunny-1.jpg',
+        'img/queen-bunny-2.jpg',
+        'img/queen-bunny-3.jpg',
+        'img/queen-bunny-4.jpg'
+      ],
+      'Queen Marika Plain Garb': [
+        'img/queen-plain-garb-1.jpg',
+        'img/queen-plain-garb-2.jpg',
+        'img/queen-plain-garb-3.jpg',
+        'img/queen-plain-garb-4.jpg'
+      ],
+      'Queen Marika the Eternal': [
+        'img/queen-eternal-1.jpg',
+        'img/queen-eternal-2.jpg',
+        'img/queen-eternal-3.jpg',
+        'img/queen-eternal-4.jpg'
+      ],
+      'Sally Whitemane': [
+        'img/sally-white-1.jpg',
+        'img/sally-white-2.jpg',
+        'img/sally-white-3.jpg',
+        'img/sally-white-4.jpg'
+      ],
+      'Tifa Gantz': [
+        'img/tifa-gantz-1.jpg',
+        'img/tifa-gantz-2.jpg',
+        'img/tifa-gantz-3.jpg',
+        'img/tifa-gantz-4.jpg'
+      ],
+      'Vykas': [
+        'img/vykas-1.jpg',
+        'img/vykas-2.jpg',
+        'img/vykas-3.jpg',
+        'img/vykas-4.jpg'
+      ]
+    };
+
+    const setWikiOverrides = {
+      "Alberich's": 'Комплект Альберика',
+      'All-Knowing': 'Комплект Всеведущего',
+      'Aristocrat': 'Комплект аристократа',
+      'Astrologer': 'Комплект астролога',
+      "Blaidd's": 'Комплект Блайда',
+      'Bloodhound Knight': 'Комплект рыцаря-ищейки',
+      'Bloodsoaked': 'Окровавленный комплект',
+      'Briar': 'Шипастый комплект',
+      'Carian Knight': 'Комплект карианского рыцаря',
+      'Cleanrot': 'Комплект рыцаря чистой гнили',
+      'Confessor': 'Комплект духовника',
+      'Crucible Axe': 'Комплект топора Горнила',
+      'Cuckoo Knight': 'Комплект рыцаря Райи Лукарии',
+      "Gaius's": 'Комплект Гая',
+      'Godrick Soldier': 'Комплект солдата Годрика',
+      'Knight': 'Комплект рыцаря',
+      'Leather': 'Кожаный комплект',
+      'Leyndell Soldier': 'Комплект солдата Лейнделла',
+      'Marais': 'Комплект Марэ',
+      "Night's Cavalry": 'Комплект ночных всадников',
+      'Radahn Soldier': 'Комплект солдата Радана',
+      'Rakshasa': 'Комплект Ракшасы',
+      'Raya Lucarian Soldier': 'Комплект солдата Райи Лукарии',
+      'Royal Knight': 'Комплект королевского рыцаря',
+      'Royal Remains': 'Комплект королевских останков',
+      'War Surgeon': 'Комплект военного хирурга',
+      "Witch's Glintstone Crown": 'Блестящая корона ведьмы'
+    };
+
+    const extraNameOverrides = {
+      // Заполните названия неброневых элементов (по ID)
+      // пример:
+      // 'hr_a_0006': { type: 'Прическа', name: 'Long Hair', wikiTitle: 'Long Hair' },
+      // 'wp_a_0819': { type: 'Оружие', name: 'Uchigatana', wikiTitle: 'Uchigatana' },
+
+      'hr_a_0006': { type: 'Прическа', name: '', wikiTitle: '' },
+      'wp_a_0819': { type: 'Оружие', name: '', wikiTitle: '' },
+      'wp_a_0869': { type: 'Оружие', name: '', wikiTitle: '' },
+      'wp_a_0884': { type: 'Оружие', name: '', wikiTitle: '' },
+      'wp_a_1303': { type: 'Оружие', name: '', wikiTitle: '' },
+      'wp_a_2026': { type: 'Оружие', name: '', wikiTitle: '' },
+      'wp_a_2217': { type: 'Оружие', name: '', wikiTitle: '' },
+      'wp_a_2225': { type: 'Оружие', name: '', wikiTitle: '' },
+      'wp_a_2227': { type: 'Оружие', name: '', wikiTitle: '' }
+    };
+
+    const cardsEl = document.getElementById('cards');
+    const searchEl = document.getElementById('search');
+
+    const countModels = document.getElementById('count-models');
+    const countItems = document.getElementById('count-items');
+    const countArmor = document.getElementById('count-armor');
+    const countExtra = document.getElementById('count-extra');
+
+    const imageCache = new Map();
+
+    const escapeHtml = (str) => String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#039;');
+
+    function wikiUrl(title, base) {
+      return base + encodeURIComponent(title.replace(/\s+/g, '_'));
+    }
+
+    function setWikiTitle(setName) {
+      if (!setName || setName === '—') return '';
+      return setWikiOverrides[setName] || '';
+    }
+
+    async function fetchImage(title, apiBase, cacheKey) {
+      if (imageCache.has(cacheKey)) return imageCache.get(cacheKey);
+      const url = apiBase + '&titles=' + encodeURIComponent(title);
+      try {
+        const res = await fetch(url, { mode: 'cors', credentials: 'omit' });
+        const json = await res.json();
+        const page = json && json.query && json.query.pages ? Object.values(json.query.pages)[0] : null;
+        const src = page && page.thumbnail ? page.thumbnail.source : (page && page.original ? page.original.source : null);
+        imageCache.set(cacheKey, src);
+        return src;
+      } catch (err) {
+        imageCache.set(cacheKey, null);
+        return null;
+      }
+    }
+
+    function hydrateImages(root) {
+      const imgs = root.querySelectorAll('img[data-title]');
+      imgs.forEach(async (img) => {
+        const title = img.dataset.title;
+        if (!title) return;
+        const kind = img.dataset.kind || 'item';
+        const fallback = img.dataset.fallback || '';
+        img.classList.add('loading');
+        const apiBase = kind === 'set' ? apiBaseSet : apiBaseItem;
+        const cacheKey = `${kind}:${title}`;
+        const src = await fetchImage(title, apiBase, cacheKey);
+        if (src) img.src = src;
+        else if (fallback) img.src = fallback;
+        img.classList.remove('loading');
+      });
+    }
+
+    function classifyExtra(id) {
+      const key = id.toLowerCase();
+      if (key.startsWith('hr_')) return 'Прическа';
+      if (key.startsWith('wp_')) return 'Оружие';
+      if (key.startsWith('fc_')) return 'Лицо';
+      return 'Другое';
+    }
+
+    function resolveExtra(id) {
+      const key = id.toLowerCase();
+      const override = extraNameOverrides[key] || {};
+      const type = override.type || classifyExtra(id);
+      const name = override.name && override.name.trim()
+        ? override.name
+        : `${type} (название не задано)`;
+      const wikiTitle = override.wikiTitle || (override.name || '');
+
+      return {
+        id,
+        name,
+        set: '—',
+        slot: type,
+        category: type,
+        wikiTitle,
+        isArmor: false
+      };
+    }
+
+    function buildModelItems(model) {
+      const armorSource = Array.isArray(model.items) ? model.items : [];
+      const extraSource = Array.isArray(model.extras) ? model.extras : [];
+
+      const armorItems = armorSource.map((item) => ({
+        ...item,
+        category: item.slot,
+        isArmor: true
+      }));
+
+      const extraItems = extraSource
+        .filter((id) => !String(id).toLowerCase().startsWith('fc_'))
+        .map((id) => resolveExtra(id));
+
+      const order = {
+        'Голова': 1,
+        'Туловище': 2,
+        'Руки': 3,
+        'Ноги': 4,
+        'Прическа': 5,
+        'Оружие': 6,
+        'Лицо': 7,
+        'Другое': 8
+      };
+
+      return [...armorItems, ...extraItems].sort((a, b) => {
+        const ao = order[a.category] || 99;
+        const bo = order[b.category] || 99;
+        if (ao !== bo) return ao - bo;
+        return a.name.localeCompare(b.name);
+      });
+    }
+
+    function getModelItems(model) {
+      return model.filteredItems || buildModelItems(model);
+    }
+
+    function renderModels(list) {
+      cardsEl.innerHTML = '';
+      if (!list.length) {
+        cardsEl.innerHTML = '<div class="empty">Нет совпадений по фильтру.</div>';
+        return;
+      }
+
+      list.forEach((model, index) => {
+        const card = document.createElement('details');
+        card.className = 'card';
+        card.style.setProperty('--i', index);
+
+        const items = getModelItems(model);
+
+        const summary = document.createElement('summary');
+        summary.className = 'card-head';
+        summary.innerHTML = `
+          <div class="model">${escapeHtml(model.model)}</div>
+          <div class="chip">${items.length} элементов</div>
+        `;
+        card.appendChild(summary);
+
+        const body = document.createElement('div');
+        body.className = 'card-body';
+
+        const banner = document.createElement('div');
+        banner.className = 'set-banner';
+        const bannerSources = modelBannerMap[model.model] || [];
+        const bannerSlots = Array.from({ length: 4 }).map((_, i) => bannerSources[i] || setFallbackImg);
+        banner.innerHTML = `
+          <div class="set-banner-grid">
+            ${bannerSlots.map((src) => `<img class="set-banner-img" src="${src}" alt="Set preview" />`).join('')}
+          </div>
+        `;
+        body.appendChild(banner);
+
+        const header = document.createElement('div');
+        header.className = 'grid header';
+        header.innerHTML = '<div>Категория</div><div>Название</div><div>Сет/тип</div><div>ID</div><div>Фото</div>';
+        body.appendChild(header);
+
+        items.forEach((item) => {
+          const row = document.createElement('div');
+          row.className = 'grid row';
+          row.dataset.kind = item.isArmor ? 'armor' : 'extra';
+
+          const title = item.wikiTitle || '';
+          const link = title ? wikiUrl(title, wikiBaseItem) : '';
+          const setTitle = item.isArmor ? setWikiTitle(item.set) : '';
+          const setLink = setTitle ? wikiUrl(setTitle, wikiBaseSet) : '';
+
+          row.innerHTML = `
+            <div class="cell slot">${escapeHtml(item.category)}</div>
+            <div class="cell name">${escapeHtml(item.name)}</div>
+            <div class="cell tag">${setLink ? `<a href="${setLink}" target="_blank" rel="noreferrer">${escapeHtml(item.set)}</a>` : escapeHtml(item.set || '—')}</div>
+            <div class="cell"><code>${escapeHtml(item.id)}</code></div>
+            <div class="cell media">
+              <img class="item-img" data-kind="item" data-title="${escapeHtml(title)}" alt="${escapeHtml(item.name)}" referrerpolicy="no-referrer" />
+            </div>
+          `;
+          body.appendChild(row);
+        });
+
+        card.appendChild(body);
+        cardsEl.appendChild(card);
+      });
+
+      hydrateImages(cardsEl);
+    }
+
+    function renderAll(list) {
+      renderModels(list);
+
+      const itemCount = list.reduce((sum, m) => sum + getModelItems(m).length, 0);
+      const armorCount = list.reduce((sum, m) => sum + getModelItems(m).filter((i) => i.isArmor).length, 0);
+      const extraCount = itemCount - armorCount;
+
+      countModels.textContent = list.length;
+      countItems.textContent = itemCount;
+      countArmor.textContent = armorCount;
+      countExtra.textContent = extraCount;
+    }
+
+    searchEl.addEventListener('input', () => {
+      const q = searchEl.value.trim().toLowerCase();
+      if (!q) {
+        renderAll(data);
+        return;
+      }
+
+      const filtered = data.map((model) => {
+        const modelMatch = (model.model || '').toLowerCase().includes(q);
+        const allItems = buildModelItems(model);
+        const items = allItems.filter((item) => {
+          const text = `${item.name} ${item.set} ${item.id} ${item.category}`.toLowerCase();
+          return text.includes(q);
+        });
+        if (modelMatch) return { ...model, filteredItems: allItems };
+        if (items.length) return { ...model, filteredItems: items };
+        return null;
+      }).filter(Boolean);
+
+      renderAll(filtered);
+    });
+
+    renderAll(data);
+  </script>
+</body>
+</html>
