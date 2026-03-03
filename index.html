@@ -378,7 +378,7 @@
         <div class="pill">Моделей: <span id="count-models"></span></div>
         <div class="pill">Элементов: <span id="count-items"></span></div>
         <div class="pill">Брони: <span id="count-armor"></span></div>
-        <div class="pill">Неброневых: <span id="count-extra"></span></div>
+        <div class="pill">Оружия: <span id="count-extra"></span></div>
         <div class="pill">Сгенерировано: 2026-03-01 15:26</div>
       </div>
       <div class="search">
@@ -614,8 +614,6 @@
                       }
                   ],
         "extras":  [
-                       "wp_a_0884",
-                       "wp_a_2225"
                    ]
     },
     {
@@ -626,8 +624,11 @@
         "extras":  [
                        "wp_a_0819",
                        "wp_a_0869",
+                       "wp_a_0884",
+                       "wp_a_1303",
                        "wp_a_2026",
                        "wp_a_2217",
+                       "wp_a_2225",
                        "wp_a_2227"
                    ]
     },
@@ -1103,7 +1104,9 @@
                           "wikiTitle":  "Astrologer Trousers"
                       }
                   ],
-        "extras":  "wp_a_1303"
+        "extras":  {
+
+                   }
     },
     {
         "model":  "Tifa Gantz",
@@ -1335,15 +1338,60 @@
       // 'wp_a_0819': { type: 'Оружие', name: 'Uchigatana', wikiTitle: 'Uchigatana' },
 
       'hr_a_0006': { type: 'Прическа', name: '', wikiTitle: '' },
-      'wp_a_0819': { type: 'Оружие', name: '', wikiTitle: '' },
-      'wp_a_0869': { type: 'Оружие', name: '', wikiTitle: '' },
-      'wp_a_0884': { type: 'Оружие', name: '', wikiTitle: '' },
-      'wp_a_1303': { type: 'Оружие', name: '', wikiTitle: '' },
-      'wp_a_2026': { type: 'Оружие', name: '', wikiTitle: '' },
-      'wp_a_2217': { type: 'Оружие', name: '', wikiTitle: '' },
-      'wp_a_2225': { type: 'Оружие', name: '', wikiTitle: '' },
-      'wp_a_2227': { type: 'Оружие', name: '', wikiTitle: '' }
+      'wp_a_0819': { type: 'Оружие', name: 'Ringed Finger', wikiTitle: 'Ringed Finger' },
+      'wp_a_0869': { type: 'Оружие', name: "Ghiza's Wheel", wikiTitle: "Ghiza's Wheel" },
+      'wp_a_0884': { type: 'Оружие', name: 'Flowerstone Gavel', wikiTitle: 'Flowerstone Gavel' },
+      'wp_a_1303': { type: 'Оружие', name: 'Crystal Staff', wikiTitle: 'Crystal Staff' },
+      'wp_a_2026': { type: 'Оружие', name: "Carian Knight's Shield", wikiTitle: "Carian Knight's Shield" },
+      'wp_a_2217': { type: 'Оружие', name: 'Visage Shield', wikiTitle: 'Visage Shield' },
+      'wp_a_2225': { type: 'Оружие', name: 'Golden Greatshield', wikiTitle: 'Golden Greatshield' },
+      'wp_a_2227': { type: 'Оружие', name: 'Haligtree Crest Greatshield', wikiTitle: 'Haligtree Crest Greatshield' }
     };
+
+    const collator = new Intl.Collator('ru', { numeric: true, sensitivity: 'base' });
+
+    const sortStrings = (a, b) => collator.compare(String(a || ''), String(b || ''));
+
+    const isWeaponId = (id) => String(id || '').toLowerCase().startsWith('wp_');
+
+    function normalizeData(raw) {
+      const weaponIds = new Set();
+
+      raw.forEach((model) => {
+        const extras = model.extras;
+        if (Array.isArray(extras)) {
+          extras.forEach((id) => {
+            if (isWeaponId(id)) weaponIds.add(String(id));
+          });
+        } else if (typeof extras === 'string' && isWeaponId(extras)) {
+          weaponIds.add(String(extras));
+        }
+      });
+
+      const sortedWeapons = Array.from(weaponIds).sort(sortStrings);
+
+      const normalized = raw.map((model) => {
+        const items = Array.isArray(model.items)
+          ? [...model.items].sort((a, b) => sortStrings(a.name, b.name))
+          : model.items;
+
+        let extras = model.extras;
+
+        if (model.model === 'Weapons') {
+          extras = sortedWeapons;
+        } else if (Array.isArray(extras)) {
+          extras = extras.filter((id) => !isWeaponId(id)).sort(sortStrings);
+        } else if (typeof extras === 'string' && isWeaponId(extras)) {
+          extras = {};
+        }
+
+        return { ...model, items, extras };
+      });
+
+      return normalized.sort((a, b) => sortStrings(a.model, b.model));
+    }
+
+    const normalizedData = normalizeData(data);
 
     const cardsEl = document.getElementById('cards');
     const searchEl = document.getElementById('search');
@@ -1559,11 +1607,11 @@
     searchEl.addEventListener('input', () => {
       const q = searchEl.value.trim().toLowerCase();
       if (!q) {
-        renderAll(data);
+        renderAll(normalizedData);
         return;
       }
 
-      const filtered = data.map((model) => {
+      const filtered = normalizedData.map((model) => {
         const modelMatch = (model.model || '').toLowerCase().includes(q);
         const allItems = buildModelItems(model);
         const items = allItems.filter((item) => {
@@ -1578,7 +1626,7 @@
       renderAll(filtered);
     });
 
-    renderAll(data);
+    renderAll(normalizedData);
   </script>
 </body>
 </html>
